@@ -1,3 +1,45 @@
+# Imaginify — AI Image Editing SaaS
+
+A full-stack image transformation application built with Next.js, TypeScript, Cloudinary, Clerk, MongoDB and Stripe. The recovered archive matches key files in this existing GitHub repository. The project follows the JavaScript Mastery tutorial (original documentation retained below).
+
+## Application architecture
+
+```mermaid
+flowchart LR
+ Browser --> Next[Next.js app and server actions]
+ Next --> Clerk[Clerk authentication]
+ Next --> Cloudinary[Image transformation service]
+ Next --> Mongo[(MongoDB)]
+ Next --> Stripe[Stripe checkout]
+ Stripe --> Webhook[Signed webhook route]
+ Webhook --> Mongo
+```
+
+## Features in the source
+
+- Image restoration, background removal, generative fill, object removal and recoloring via Cloudinary.
+- User profiles and image collections with search and pagination.
+- Clerk sign-in/sign-up and webhook synchronization.
+- Credit-based checkout and transaction records through Stripe.
+
+These are implemented integration paths, not independently verified live features. The archive contains the source and dependency lockfile, but does not include provisioned cloud services or verified deployment credentials.
+
+## Local development
+
+Install Node.js compatible with the pinned Next.js version. Copy `.env.example` to `.env.local`, configure development/test accounts, then run `npm ci` and `npm run dev`. Open http://localhost:3000. Never commit secrets. Use only synthetic images and Stripe test mode.
+
+## Security and deployment readiness
+
+This historical implementation pins Next.js 14.1.0. Upgrade and audit dependencies before any public deployment. Server actions require stronger authentication and ownership checks; credit pricing and grants must be server-controlled, payment events must be validated and idempotent, and uploads must be constrained. Do not deploy or connect live payments until those controls are implemented and tested. No build, end-to-end tests or payment validation were run during this archive review.
+
+## Attribution
+
+The implementation is based on the JavaScript Mastery AI SaaS tutorial. The full original tutorial README follows, preserving its links and credits. The portfolio owner reports contributing to the project; specific independently developed extensions are not established by this archive alone.
+
+---
+
+## Original tutorial documentation
+
 <div align="center">
   <br />
     <a href="https://youtu.be/Ahwoks_dawU?feature=shared" target="_blank">
